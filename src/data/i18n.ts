@@ -176,7 +176,7 @@ export const DICT = {
   },
   en: {
     announcement:
-      "Free shipping over 800 RON · Demo code WELCOME10 (-10%) or DESK15 (-15% over 500 RON)",
+      "Free shipping over $174 · Demo code WELCOME10 (-10%) or DESK15 (-15% over $109)",
     nav: {
       shop: "Shop",
       collections: "Collections",
@@ -274,7 +274,7 @@ export const DICT = {
       inStock: "In stock — ships within 24h",
       lowStock: "Low stock — final batch units",
       madeToOrder: "Made to order — 5–7 business days",
-      shippingInfo: "Free shipping over 800 RON · 30-day returns · 24-month warranty",
+      shippingInfo: "Free shipping over $174 · 30-day returns · 24-month warranty",
       specsTitle: "Technical specifications",
       boxTitle: "In the box",
       recommendedTitle: "Recommended pairings",

@@ -9,6 +9,7 @@ import type {
 } from "@/types/store";
 
 export const FREE_SHIPPING_THRESHOLD = 800; // RON
+export const RON_PER_USD = 4.6;
 
 export const PROMO_RULES: PromoRule[] = [
   {
@@ -26,7 +27,7 @@ export const PROMO_RULES: PromoRule[] = [
     minSubtotal: 500,
     description: {
       ro: "15% reducere pentru comenzi de minimum 500 lei (cod demo).",
-      en: "15% off orders over 500 RON (demo code).",
+      en: "15% off orders over $109 (demo code).",
     },
   },
 ];
@@ -59,11 +60,19 @@ export const SHIPPING_OPTIONS: ShippingOption[] = [
 ];
 
 export function formatRON(amount: number, locale: Locale = "ro"): string {
+  if (locale === "en") {
+    const usd = Math.round(amount / RON_PER_USD);
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    }).format(usd);
+  }
   const safe = Math.round(amount);
-  const formatted = new Intl.NumberFormat(locale === "ro" ? "ro-RO" : "en-US", {
+  const formatted = new Intl.NumberFormat("ro-RO", {
     maximumFractionDigits: 0,
   }).format(safe);
-  return locale === "ro" ? `${formatted} lei` : `${formatted} RON`;
+  return `${formatted} lei`;
 }
 
 export function getDefaultVariants(product: Product): SelectedVariants {

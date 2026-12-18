@@ -1,13 +1,34 @@
 export type SwitchSoundProfile = "linear" | "tactile" | "silent";
 
+const SAMPLE_URLS: Record<SwitchSoundProfile, readonly string[]> = {
+  linear: ["/audio/linear-1.mp3", "/audio/linear-2.mp3", "/audio/linear-3.mp3"],
+  tactile: [
+    "/audio/tactile-1.mp3",
+    "/audio/tactile-2.mp3",
+    "/audio/tactile-3.mp3",
+  ],
+  silent: ["/audio/silent-1.mp3", "/audio/silent-2.mp3", "/audio/silent-3.mp3"],
+};
+
+const PROFILE_GAIN: Record<SwitchSoundProfile, number> = {
+  linear: 0.85,
+  tactile: 0.9,
+  silent: 0.6,
+};
+
 /**
- * Pure Web Audio API mechanical switch & brass encoder synthesizer.
- * Zero audio files: awaits AudioContext.resume() before scheduling nodes
- * so even the very first click is crisp and unmistakable.
+ * Web Audio API mechanical switch & brass encoder engine.
+ * Plays real recorded keystroke samples (3 variations per profile) with
+ * subtle pitch variation, falling back to synthesis while samples decode.
  */
 class MechanicalAudioEngine {
   private ctx: AudioContext | null = null;
   private noiseBuffer: AudioBuffer | null = null;
+  private sampleBuffers: Partial<Record<SwitchSoundProfile, AudioBuffer[]>> =
+    {};
+  private loadingPromise: Promise<void> | null = null;
+  private lastSampleIndex: Partial<Record<SwitchSoundProfile, number>> = {};
+  private activeSource: AudioBufferSourceNode | null = null;
   public muted = false;
 
   private async getReadyContext(): Promise<AudioContext | null> {
@@ -36,7 +57,36 @@ class MechanicalAudioEngine {
       }
       this.noiseBuffer = buffer;
     }
+    if (this.ctx && !this.loadingPromise) {
+      this.loadingPromise = this.preloadSamples(this.ctx);
+    }
     return this.ctx;
+  }
+
+  private async preloadSamples(ctx: AudioContext): Promise<void> {
+    const entries = Object.entries(SAMPLE_URLS) as [
+      SwitchSoundProfile,
+      readonly string[],
+    ][];
+    await Promise.all(
+      entries.map(async ([profile, urls]) => {
+        const decoded: AudioBuffer[] = [];
+        for (const url of urls) {
+          try {
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            const arr = await res.arrayBuffer();
+            const buf = await ctx.decodeAudioData(arr);
+            decoded.push(buf);
+          } catch {
+            // Keep partial/fallback silently if a clip fails to decode
+          }
+        }
+        if (decoded.length > 0) {
+          this.sampleBuffers[profile] = decoded;
+        }
+      })
+    );
   }
 
   public unlock() {
@@ -50,7 +100,45 @@ class MechanicalAudioEngine {
 
   private async playKeystrokeInternal(profile: SwitchSoundProfile) {
     const ctx = await this.getReadyContext();
-    if (!ctx || !this.noiseBuffer) return;
+    if (!ctx) return;
+
+    const buffers = this.sampleBuffers[profile];
+    if (buffers && buffers.length > 0) {
+      let idx = Math.floor(Math.random() * buffers.length);
+      if (buffers.length > 1 && idx === this.lastSampleIndex[profile]) {
+        idx = (idx + 1) % buffers.length;
+      }
+      this.lastSampleIndex[profile] = idx;
+
+      if (this.activeSource) {
+        try {
+          this.activeSource.stop();
+        } catch {
+          // Already stopped
+        }
+        this.activeSource = null;
+      }
+
+      const source = ctx.createBufferSource();
+      source.buffer = buffers[idx];
+      source.playbackRate.value = 0.98 + Math.random() * 0.04;
+
+      const gain = ctx.createGain();
+      gain.gain.value = PROFILE_GAIN[profile];
+
+      source.connect(gain);
+      gain.connect(ctx.destination);
+      source.onended = () => {
+        if (this.activeSource === source) {
+          this.activeSource = null;
+        }
+      };
+      this.activeSource = source;
+      source.start(ctx.currentTime + 0.002);
+      return;
+    }
+
+    if (!this.noiseBuffer) return;
 
     const now = ctx.currentTime + 0.004;
     const jitter = 0.93 + Math.random() * 0.14;

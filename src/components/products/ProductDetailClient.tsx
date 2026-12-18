@@ -215,8 +215,8 @@ export function ProductDetailClient({ product }: { product: Product }) {
                         {opt.priceDelta !== 0 && (
                           <span className="tabular-nums font-mono text-[10px] opacity-75">
                             {opt.priceDelta > 0
-                              ? `+${opt.priceDelta}`
-                              : opt.priceDelta}
+                              ? `+${formatRON(opt.priceDelta, locale)}`
+                              : `−${formatRON(Math.abs(opt.priceDelta), locale)}`}
                           </span>
                         )}
                       </button>

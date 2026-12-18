@@ -179,8 +179,11 @@ html[data-theme="dark"] .text-\[\#9A3412\] {
 
 /* Keep the top announcement bar, footer, hero stage, toast, and dark CTAs intentionally dark */
 html[data-theme="dark"] footer.bg-\[\#141311\].text-\[\#FAFAFA\],
+html[data-theme="dark"] footer.bg-\[\#141311\].text-\[\#FAFAFA\]:hover,
 html[data-theme="dark"] .kova-keep-dark.bg-\[\#141311\].text-\[\#FAFAFA\],
-html[data-theme="dark"] .kova-keep-dark {
+html[data-theme="dark"] .kova-keep-dark.bg-\[\#141311\].text-\[\#FAFAFA\]:hover,
+html[data-theme="dark"] .kova-keep-dark,
+html[data-theme="dark"] .kova-keep-dark:hover {
   background-color: #080707 !important;
   color: #FAFAFA !important;
 }
