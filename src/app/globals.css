@@ -1,26 +1,284 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "./fonts.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: #FAFAFA;
+  --color-mineral: #F4F2EE;
+  --color-stone: #ECEAE4;
+  --color-surface: #FFFFFF;
+  --color-ink: #141311;
+  --color-ink-secondary: #57534E;
+  --color-ink-muted: #78716C;
+  --color-hairline: rgba(20, 19, 17, 0.1);
+  --color-hairline-strong: rgba(20, 19, 17, 0.2);
+
+  --color-signal: #C84B1F;
+  --color-signal-ink: #A63A14;
+  --color-signal-soft: #FDF1EC;
+
+  --color-ok: #166534;
+  --color-warn: #9A3412;
+  --color-error: #B91C1C;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    background-color: #FAFAFA;
+    color: #141311;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 220ms ease-out, color 220ms ease-out;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: #C84B1F;
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C84B1F;
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   FUNCTIONAL DARK THEME (html[data-theme="dark"])
+   Flips light editorial surfaces cleanly to warm obsidian while keeping
+   high WCAG AA contrast and preserving dark 3D studio stages.
+   ========================================================================== */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: #0D0C0B;
+  color: #F4F2EE;
+}
+
+html[data-theme="dark"] .bg-\[\#FAFAFA\] {
+  background-color: #0D0C0B !important;
+}
+
+html[data-theme="dark"] .bg-\[\#FAFAFA\]\/88 {
+  background-color: rgba(13, 12, 11, 0.88) !important;
+}
+
+html[data-theme="dark"] .bg-\[\#F4F2EE\] {
+  background-color: #151412 !important;
+}
+
+html[data-theme="dark"] .bg-\[\#ECEAE4\] {
+  background-color: #1E1C1A !important;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-\[\#FFFFFF\],
+html[data-theme="dark"] .bg-\[\#FFFFFF\]\/90,
+html[data-theme="dark"] .bg-\[\#FFFFFF\]\/95 {
+  background-color: #191816 !important;
+}
+
+html[data-theme="dark"] .text-\[\#141311\] {
+  color: #F4F2EE !important;
+}
+
+html[data-theme="dark"] .text-\[\#57534E\] {
+  color: #B4AFA6 !important;
+}
+
+html[data-theme="dark"] .text-\[\#78716C\] {
+  color: #9A948B !important;
+}
+
+html[data-theme="dark"] .text-\[\#A63A14\] {
+  color: #EE8861 !important;
+}
+
+html[data-theme="dark"] .border-black\/8,
+html[data-theme="dark"] .border-black\/10,
+html[data-theme="dark"] .border-black\/12,
+html[data-theme="dark"] .border-black\/14,
+html[data-theme="dark"] .border-black\/15,
+html[data-theme="dark"] .border-black\/20,
+html[data-theme="dark"] .divide-black\/10 > :not(:last-child) {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-theme="dark"] .border-\[\#141311\] {
+  border-color: #F4F2EE !important;
+}
+
+html[data-theme="dark"] .focus\:border-\[\#141311\]:focus {
+  border-color: #F4F2EE !important;
+}
+
+html[data-theme="dark"] .ring-\[\#141311\] {
+  --tw-ring-color: #F4F2EE !important;
+}
+
+html[data-theme="dark"] .ring-offset-2 {
+  --tw-ring-offset-color: #0D0C0B !important;
+}
+
+html[data-theme="dark"] .bg-\[\#141311\].text-\[\#FAFAFA\],
+html[data-theme="dark"] .bg-\[\#141311\].text-white {
+  background-color: #F4F2EE !important;
+  color: #141311 !important;
+}
+
+html[data-theme="dark"] .bg-\[\#141311\].text-\[\#FAFAFA\]:hover,
+html[data-theme="dark"] .bg-\[\#141311\].text-white:hover {
+  background-color: #E2DED6 !important;
+}
+
+html[data-theme="dark"] .hover\:bg-\[\#141311\]:hover {
+  background-color: #F4F2EE !important;
+  color: #141311 !important;
+}
+
+html[data-theme="dark"] .hover\:text-\[\#141311\]:hover {
+  color: #F4F2EE !important;
+}
+
+html[data-theme="dark"] .hover\:border-black\/30:hover,
+html[data-theme="dark"] .hover\:border-black\/35:hover {
+  border-color: rgba(255, 255, 255, 0.34) !important;
+}
+
+html[data-theme="dark"] .bg-\[\#F0FDF4\] {
+  background-color: rgba(22, 101, 52, 0.22) !important;
+}
+
+html[data-theme="dark"] .text-\[\#166534\] {
+  color: #86EFAC !important;
+}
+
+html[data-theme="dark"] .bg-\[\#166534\] {
+  background-color: #4ADE80 !important;
+}
+
+html[data-theme="dark"] .text-\[\#B91C1C\] {
+  color: #FCA5A5 !important;
+}
+
+html[data-theme="dark"] .text-\[\#9A3412\] {
+  color: #FDBA74 !important;
+}
+
+/* Keep the top announcement bar, footer, hero stage, toast, and dark CTAs intentionally dark */
+html[data-theme="dark"] footer.bg-\[\#141311\].text-\[\#FAFAFA\],
+html[data-theme="dark"] .kova-keep-dark.bg-\[\#141311\].text-\[\#FAFAFA\],
+html[data-theme="dark"] .kova-keep-dark {
+  background-color: #080707 !important;
+  color: #FAFAFA !important;
+}
+
+html[data-theme="dark"] .kova-keep-dark.kova-stage {
+  background-color: transparent !important;
+}
+
+html[data-theme="dark"] .kova-keep-dark .bg-\[\#FAFAFA\],
+html[data-theme="dark"] .kova-keep-dark .bg-white {
+  background-color: #FAFAFA !important;
+  color: #141311 !important;
+}
+
+html[data-theme="dark"] .kova-keep-dark .bg-\[\#FAFAFA\]:hover,
+html[data-theme="dark"] .kova-keep-dark .bg-white:hover {
+  background-color: #ECEAE4 !important;
+}
+
+html[data-theme="dark"] .kova-keep-dark .text-\[\#141311\] {
+  color: #141311 !important;
+}
+
+html[data-theme="dark"] .bg-\[\#FDF1EC\] {
+  background-color: rgba(200, 75, 31, 0.16) !important;
+}
+
+html[data-theme="dark"] .text-\[\#7C2D12\] {
+  color: #FDBA8C !important;
+}
+
+html[data-theme="dark"] .hover\:bg-\[\#ECEAE4\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#F4F2EE\]:hover {
+  background-color: #262421 !important;
+}
+
+html[data-theme="dark"] .studio-frame {
+  outline-color: rgba(255, 255, 255, 0.1);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.studio-frame {
+  outline: 1px solid rgba(20, 19, 17, 0.08);
+  outline-offset: -1px;
+}
+
+.btn-tactile {
+  transition-property: transform, background-color, color, border-color, box-shadow, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+.stage-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F2EE;
+}
+html[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #151412;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 19, 17, 0.22);
+  border-radius: 9999px;
+}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
