@@ -147,7 +147,7 @@ export const DICT = {
       postalCode: "Cod poștal (6 cifre)",
       notes: "Observații livrare (opțional)",
       termsLabel:
-        "Confirm că am înțeles că aceasta este o comandă demonstrativă și nicio tranzacție reală nu va avea loc.",
+        "Accept în mod expres Termenii și Condițiile și Politica de Confidențialitate (GDPR) și confirm că aceasta este o comandă demonstrativă fără obligație de plată reală.",
       placeOrder: "Plasează comanda demo",
       summaryTitle: "Sumar comandă",
       emptyRedirect: "Coșul tău este gol. Adaugă un produs înainte de checkout.",
@@ -162,7 +162,7 @@ export const DICT = {
       tagline:
         "Atelier independent de instrumente mecanice și hardware minimalist pentru birou.",
       demoIdentity:
-        "KOVA Instruments S.R.L. (date demonstrative) · Str. Fabricii nr. 14, Timișoara · CUI RO00000000 · J35/0000/2026",
+        "KOVA Instruments S.R.L. (date demonstrative) · Str. Fabricii nr. 14, Timișoara · CUI RO00000000 · J35/0000/2026 · Capital social 200 RON · contact@kova-demo.invalid",
       colShop: "Magazin",
       colInfo: "Informații",
       colLegal: "Legal",
@@ -320,7 +320,7 @@ export const DICT = {
       postalCode: "Postal code (6 digits)",
       notes: "Delivery notes (optional)",
       termsLabel:
-        "I confirm I understand this is a simulated demo order and no real charge will occur.",
+        "I expressly accept the Terms & Conditions and Privacy Policy (GDPR), and confirm this is a simulated demo order with no real charge.",
       placeOrder: "Place demo order",
       summaryTitle: "Order summary",
       emptyRedirect: "Your bag is empty. Add an instrument before checking out.",
@@ -335,7 +335,7 @@ export const DICT = {
       tagline:
         "Independent studio crafting mechanical instruments and calm desk hardware.",
       demoIdentity:
-        "KOVA Instruments S.R.L. (demo data) · Str. Fabricii 14, Timișoara · CUI RO00000000 · J35/0000/2026",
+        "KOVA Instruments S.R.L. (demo data) · Str. Fabricii 14, Timișoara · CUI RO00000000 · J35/0000/2026 · Share capital 200 RON · contact@kova-demo.invalid",
       colShop: "Shop",
       colInfo: "Info",
       colLegal: "Legal",

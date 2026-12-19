@@ -42,12 +42,12 @@ const PAGES: Record<string, LegalPageData> = {
       },
       {
         heading: {
-          ro: "4. Drepturile tale GDPR",
-          en: "4. Your GDPR rights",
+          ro: "4. Drepturile tale GDPR & Autoritatea de Supraveghere (ANSPDCP)",
+          en: "4. Your GDPR rights & Supervisory Authority (ANSPDCP)",
         },
         body: {
-          ro: "Ai dreptul la acces, rectificare, ștergere, restricționare și opoziție conform Regulamentului (UE) 2016/679. Întrucât datele demo nu părăsesc browserul tău, golirea localStorage șterge complet orice informație.",
-          en: "Under Regulation (EU) 2016/679 you have the right to access, rectify, erase, restrict, and object to processing. Since demo data never leaves your browser, clearing localStorage removes it completely.",
+          ro: "Înainte de a introduce date cu caracter personal (inclusiv adresa de e-mail) în formularul de checkout, vi se solicită în mod expres să acceptați prezenta Politică de Confidențialitate. Conform Regulamentului (UE) 2016/679 aveți dreptul la acces, rectificare, ștergere, restricționare, portabilitate și opoziție, precum și dreptul de a depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP — dataprotection.ro). Întrucât datele demo nu părăsesc browserul, golirea localStorage șterge complet orice informație.",
+          en: "Before submitting personal data (including your email address) in the checkout form, you are expressly asked to accept this Privacy Notice. Under Regulation (EU) 2016/679 you have the right to access, rectify, erase, restrict, port, and object to processing, as well as the right to lodge a complaint with the Romanian Data Protection Authority (ANSPDCP — dataprotection.ro). Since demo data never leaves your browser, clearing localStorage removes it completely.",
         },
       },
     ],
@@ -93,39 +93,119 @@ const PAGES: Record<string, LegalPageData> = {
   },
   terms: {
     title: {
-      ro: "Termeni și Condiții (T&C) — Proiect Demo",
-      en: "Terms & Conditions — Demo Project",
+      ro: "Termeni și Condiții (T&C) — KOVA Instruments",
+      en: "Terms & Conditions — KOVA Instruments",
     },
-    updated: "2026-12-18",
+    updated: "2026-12-19",
     sections: [
       {
         heading: {
-          ro: "1. Natură demonstrativă",
-          en: "1. Demonstration nature",
+          ro: "1. Obiectul și acceptarea termenilor de utilizare",
+          en: "1. Scope and acceptance of terms of use",
         },
         body: {
-          ro: "Acest site reprezintă un magazin D2C demonstrativ. Produsele, prețurile în RON, codurile promoționale (WELCOME10, DESK15) și procesul de checkout sunt simulate și nu constituie o ofertă comercială reală.",
-          en: "This site is a demonstration D2C storefront. Products, RON prices, promo codes (WELCOME10, DESK15), and checkout are simulated and do not constitute a real commercial offer.",
+          ro: "Accesul și utilizarea site-ului KOVA (denumit în continuare „Site”) se fac în termenii și condițiile de mai jos. Termenii și condițiile pot fi modificați în orice moment de către administratorul site-ului (KOVA Instruments S.R.L., denumit în continuare „Administrator”), fără notificarea prealabilă a persoanelor care îl utilizează („Utilizatori”). Utilizatorii au acces permanent la acești termeni pentru a-i consulta în orice moment. Accesând și navigând pe acest site, utilizatorii acceptă implicit termenii de utilizare. În cazul în care nu sunteți de acord cu termenii și condițiile impuse, trebuie să încetați accesarea acestui serviciu.",
+          en: "Access to and use of the KOVA website (the “Site”) are subject to the terms and conditions below. The Site Administrator (KOVA Instruments S.R.L.) may amend these terms at any time without prior notice. Users have permanent access to these terms to consult them at any time. By accessing and browsing this Site, users implicitly accept these terms; if you do not agree, you must cease accessing this service.",
         },
       },
       {
         heading: {
-          ro: "2. Plăți unice — fără abonamente sau reînnoiri automate",
-          en: "2. One-time purchases — no subscriptions or auto-renewal",
+          ro: "2. Natură demonstrativă, prețuri și plăți unice (Legea 365/2002)",
+          en: "2. Demonstration nature, pricing & one-time purchases (Law 365/2002)",
         },
         body: {
-          ro: "Toate articolele prezentate sunt achiziții unice de hardware. Nu există plăți recurente, abonamente sau reînnoiri automate. Site-ul nu solicită și nu colectează date bancare.",
-          en: "All listed instruments are one-time hardware purchases. There are no recurring payments, subscriptions, or automatic renewals. No card details are requested or collected.",
+          ro: "Acest site reprezintă un magazin D2C demonstrativ de portofoliu (KOVA Instruments S.R.L., CUI RO00000000, J35/0000/2026, capital social 200 RON — date provizorii). Produsele, prețurile afișate (cu TVA inclus, în scop demonstrativ), costurile de livrare, codurile promoționale (WELCOME10, DESK15) și procesul de checkout sunt simulate și nu constituie o ofertă comercială reală. Toate articolele prezentate sunt achiziții unice de hardware — nu există abonamente, plăți recurente sau reînnoiri automate și nu se solicită date bancare.",
+          en: "This site is a portfolio demonstration D2C storefront (KOVA Instruments S.R.L., Tax ID RO00000000, J35/0000/2026, share capital 200 RON — demo placeholders). Products, displayed prices (VAT-inclusive for demo), shipping fees, promo codes (WELCOME10, DESK15), and checkout are simulated and do not constitute a real commercial offer. All listed items are one-time hardware purchases — no subscriptions, recurring charges, or card details are collected.",
         },
       },
       {
         heading: {
-          ro: "3. Soluționarea alternativă a litigiilor (ANPC SAL / SOL)",
-          en: "3. Alternative dispute resolution (ANPC SAL / SOL)",
+          ro: "3. Confidențialitate",
+          en: "3. Privacy",
         },
         body: {
-          ro: "Pentru comerțul online real din România și UE, consumatorii au acces la mecanismele ANPC — Soluționarea Alternativă a Litigiilor (anpc.ro/ce-este-sal) și informarea SOL (anpc.ro/ce-este-sol).",
-          en: "For live Romanian and EU e-commerce, consumers have access to ANPC Alternative Dispute Resolution (anpc.ro/ce-este-sal) and SOL information (anpc.ro/ce-este-sol).",
+          ro: "Prin utilizarea Site-ului, luați cunoștință de Politica noastră de Confidențialitate (GDPR). Înainte de a ne oferi date cu caracter personal (inclusiv adresa de e-mail) prin intermediul formularelor Site-ului, vi se solicită în mod expres să acceptați această politică.",
+          en: "By using the Site, you acknowledge our Privacy Notice (GDPR). Before providing personal data (including your email address) through any form on the Site, you are expressly asked to accept our Privacy Notice.",
+        },
+      },
+      {
+        heading: {
+          ro: "4. Dreptul de retragere (14 zile — OUG 34/2014) și garanția legală (2 ani — OUG 140/2021)",
+          en: "4. Right of withdrawal (14 days — GEO 34/2014) & legal warranty (2 years — GEO 140/2021)",
+        },
+        body: {
+          ro: "Pentru comerțul la distanță din România și UE, consumatorii persoane fizice beneficiază de dreptul legal de retragere în termen de 14 zile calendaristice de la primirea produsului, fără invocarea unui motiv, cu rambursarea sumelor în cel mult 14 zile (costul direct al returului fiind în sarcina consumatorului, cu excepțiile prevăzute de art. 16 din OUG 34/2014 pentru bunuri personalizate). Produsele noi beneficiază de garanția legală de conformitate de 2 ani conform OUG 140/2021. (Notă: pe acest site demo nu se efectuează vânzări reale.)",
+          en: "Under Romanian and EU distance-selling law, individual consumers have a 14-calendar-day right of withdrawal from physical receipt without giving a reason, with refunds issued within 14 days (direct return shipping borne by the consumer, subject to statutory exceptions for custom-made goods under Art. 16 GEO 34/2014). New goods carry a 2-year legal warranty of conformity under GEO 140/2021. (Note: no real sales take place on this demo site.)",
+        },
+      },
+      {
+        heading: {
+          ro: "5. Limitarea răspunderii",
+          en: "5. Limitation of liability",
+        },
+        body: {
+          ro: "Administratorul nu va fi răspunzător pentru niciun fel de pagube directe, indirecte, accidentale sau speciale — incluzând, dar fără a se limita la, pierderi de profit, bunăvoință, posibilitate de folosire, date sau alte pierderi intangibile — rezultând din: (a) utilizarea sau imposibilitatea utilizării informațiilor site-ului; (b) acces neautorizat la, sau deteriorarea transmisiilor ori datelor utilizatorului; (c) declarații sau acțiuni ale oricărei terțe părți; (d) orice altă problemă legată de serviciile site-ului, în măsura permisă de lege. Dacă considerați că un material de pe site încalcă drepturi de autor sau alte drepturi, vă rugăm să ne semnalați situația la contact@kova-demo.invalid.",
+          en: "To the fullest extent permitted by law, the Administrator shall not be liable for any direct, indirect, incidental, or special damages — including loss of profit, goodwill, use, data, or other intangible losses — resulting from: (a) use or inability to use the Site; (b) unauthorized access to or alteration of transmissions or data; (c) statements or conduct of any third party; or (d) any other matter relating to the Site. Any suspected copyright or rights infringement should be reported to contact@kova-demo.invalid.",
+        },
+      },
+      {
+        heading: {
+          ro: "6. Reguli generale",
+          en: "6. General rules",
+        },
+        body: {
+          ro: "Administratorul declară că: va depune toate eforturile rezonabile pentru realizarea scopului site-ului; va depune toate eforturile tehnice și organizatorice pentru funcționarea în bune condiții și securitatea site-ului; pe măsura apariției unor situații noi de natură tehnică sau legislativă, poate modifica prezentele condiții și termeni de utilizare.",
+          en: "The Administrator will make reasonable technical and organizational efforts to fulfill the Site’s purpose, maintain its security and proper operation, and update these Terms & Conditions whenever new technical or legal circumstances require.",
+        },
+      },
+      {
+        heading: {
+          ro: "7. Obligațiile utilizatorilor și securitate",
+          en: "7. User obligations and security",
+        },
+        body: {
+          ro: "Utilizatorii se obligă: să nu publice, transmită sau distribuie informații dăunătoare, obscene, defăimătoare sau ilegale; să nu utilizeze site-ul într-un mod care încalcă drepturile altor site-uri sau terți; să nu obțină și să nu încerce să obțină acces neautorizat, indiferent de metodă (inclusiv scanare abuzivă, injectare de cod sau exploatare). Este interzisă utilizarea site-ului în scop publicitar sau comercial neautorizat. Utilizatorul este singurul responsabil pentru eventualele daune cauzate propriilor sisteme de calcul sau rețele ori pierderi de date rezultate din descărcarea de conținut. Ne rezervăm dreptul de a suspenda sau bloca accesul în cazul încălcării acestor termeni.",
+          en: "Users agree not to publish, transmit, or distribute harmful, obscene, defamatory, or unlawful content; not to infringe third-party or other websites’ rights; and not to gain or attempt to gain unauthorized access by any method (including abusive scanning, injection, or exploitation). Unauthorized advertising or commercial solicitation is prohibited. Users remain solely responsible for any damage to their own systems or data loss resulting from downloading content. We reserve the right to suspend or terminate access upon breach of these terms.",
+        },
+      },
+      {
+        heading: {
+          ro: "8. Disponibilitate și defecte",
+          en: "8. Availability and defects",
+        },
+        body: {
+          ro: "Site-ul poate să nu fie disponibil în permanență și poate conține erori tehnice. Acesta este furnizat pe principiul „așa cum este” („as is”) și „așa cum este disponibil” („as available”), fără garanții de orice fel, în măsura permisă de lege. Nu avem obligația de a actualiza informațiile de pe Site decât dacă legislația în vigoare prevede altfel, și ne rezervăm dreptul de a modifica, edita, șterge, suspenda sau întrerupe, temporar ori permanent, Site-ul sau conținutul acestuia.",
+          en: "The Site may not always be available and may contain errors. It is provided on an “as is” and “as available” basis, without warranties of any kind to the extent permitted by law. We have no obligation to update Site content unless required by applicable law, and reserve the right to modify, edit, remove, suspend, or discontinue the Site or any part of it temporarily or permanently.",
+        },
+      },
+      {
+        heading: {
+          ro: "9. Condiții de folosire a informațiilor și drepturi de autor (Copyright)",
+          en: "9. Use of site content and copyright",
+        },
+        body: {
+          ro: "Puteți vizualiza, prelua sau imprima informații de pe acest site exclusiv în scop personal, necomercial, cu condiția reproducerii tuturor adnotărilor privind drepturile de autor și de proprietate intelectuală. Nu aveți dreptul de a distribui, modifica, transmite, refolosi, republica sau utiliza conținutul site-ului (inclusiv text, imagini, modele 3D, sunet, video, cod) în scopuri publice sau comerciale fără permisiunea scrisă a Administratorului. Întregul conținut este protejat de drepturi de autor rezervate fără o altă notificare specială.",
+          en: "You may view, download, or print content from this Site strictly for personal, non-commercial use, provided all copyright and proprietary notices are preserved. You may not distribute, modify, transmit, reuse, republish, or use any Site content (including text, images, 3D models, audio, video, or code) for public or commercial purposes without the Administrator’s written permission. All content is protected by copyright without further notice.",
+        },
+      },
+      {
+        heading: {
+          ro: "10. Soluționarea alternativă a litigiilor (ANPC SAL & UE ADR)",
+          en: "10. Alternative dispute resolution (ANPC SAL & EU ADR)",
+        },
+        body: {
+          ro: "Pentru comerțul online real din România, consumatorii au acces la mecanismul oficial ANPC — Soluționarea Alternativă a Litigiilor (reclamatiisal.anpc.ro). Notă legală UE: platforma europeană ODR / SOL a fost închisă definitiv la 20 iulie 2025 prin Regulamentul (UE) 2024/3228; pentru litigii transfrontaliere din UE, consumatorii pot consulta lista organismelor ADR certificate pe portalul Comisiei Europene (consumer-redress.ec.europa.eu/dispute-resolution-bodies).",
+          en: "For live Romanian e-commerce, consumers have access to the official ANPC Alternative Dispute Resolution portal (reclamatiisal.anpc.ro). EU legal note: the EU ODR / SOL platform was permanently discontinued on 20 July 2025 under Regulation (EU) 2024/3228; for cross-border EU disputes, consumers may consult certified ADR bodies via the European Commission Consumer Redress portal (consumer-redress.ec.europa.eu/dispute-resolution-bodies).",
+        },
+      },
+      {
+        heading: {
+          ro: "11. Legislație aplicabilă",
+          en: "11. Governing law",
+        },
+        body: {
+          ro: "Drepturile și obligațiile părților impuse de prezentele Termeni și Condiții, precum și toate efectele juridice ce decurg din acestea, vor fi interpretate și guvernate de legea română în vigoare și de regulamentele Uniunii Europene aplicabile.",
+          en: "The rights and obligations of the parties under these Terms & Conditions, together with all legal effects arising therefrom, are governed by and construed in accordance with Romanian law in force and applicable European Union regulations.",
         },
       },
     ],

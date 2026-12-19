@@ -65,6 +65,54 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
+function sanitizeHydratedCartItem(raw: unknown): CartItem | null {
+  if (!raw || typeof raw !== "object") return null;
+  const obj = raw as Record<string, unknown>;
+  if (
+    typeof obj.key !== "string" ||
+    typeof obj.productId !== "string" ||
+    typeof obj.slug !== "string" ||
+    typeof obj.name !== "string" ||
+    typeof obj.image !== "string" ||
+    !obj.image.startsWith("/images/") ||
+    typeof obj.unitPrice !== "number" ||
+    !Number.isFinite(obj.unitPrice) ||
+    obj.unitPrice <= 0 ||
+    obj.unitPrice > 100000 ||
+    typeof obj.quantity !== "number" ||
+    !Number.isInteger(obj.quantity)
+  ) {
+    return null;
+  }
+
+  const quantity = Math.min(20, Math.max(1, obj.quantity));
+  const selectedVariants = Array.isArray(obj.selectedVariants)
+    ? obj.selectedVariants.filter((v): v is CartItem["selectedVariants"][number] => {
+        if (!v || typeof v !== "object") return false;
+        const vr = v as Record<string, unknown>;
+        return (
+          typeof vr.groupKey === "string" &&
+          typeof vr.optionId === "string" &&
+          typeof vr.groupLabel === "object" &&
+          vr.groupLabel !== null &&
+          typeof vr.optionLabel === "object" &&
+          vr.optionLabel !== null
+        );
+      })
+    : [];
+
+  return {
+    key: obj.key.slice(0, 160),
+    productId: obj.productId.slice(0, 80),
+    slug: obj.slug.slice(0, 80),
+    name: obj.name.slice(0, 120),
+    image: obj.image.slice(0, 200),
+    unitPrice: obj.unitPrice,
+    quantity,
+    selectedVariants,
+  };
+}
+
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [promoCode, setPromoCode] = useState<string | null>(null);
@@ -76,13 +124,22 @@ export function CartProvider({ children }: { children: ReactNode }) {
     queueMicrotask(() => {
       try {
         const raw = window.localStorage.getItem(CART_KEY);
-        if (raw) {
+        if (raw && raw.length <= 65536) {
           const parsed = JSON.parse(raw) as Partial<PersistedCart>;
           if (Array.isArray(parsed.items)) {
-            setItems(parsed.items);
+            const safeItems = parsed.items
+              .slice(0, 50)
+              .map(sanitizeHydratedCartItem)
+              .filter((x): x is CartItem => x !== null);
+            setItems(safeItems);
           }
-          if (typeof parsed.promoCode === "string" || parsed.promoCode === null) {
-            setPromoCode(parsed.promoCode ?? null);
+          if (
+            typeof parsed.promoCode === "string" &&
+            /^[A-Z0-9_-]{2,24}$/i.test(parsed.promoCode)
+          ) {
+            setPromoCode(parsed.promoCode.toUpperCase());
+          } else if (parsed.promoCode === null) {
+            setPromoCode(null);
           }
         }
       } catch {

@@ -10,8 +10,23 @@ import { ConsentBanner } from "@/components/layout/ConsentBanner";
 import { Toast } from "@/components/ui/Toast";
 import "./globals.css";
 
+function resolveSiteUrl(): URL {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (raw) {
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        return parsed;
+      }
+    } catch {
+      // fall through to localhost
+    }
+  }
+  return new URL("http://localhost:3000");
+}
+
 export const metadata: Metadata = {
-  metadataBase: new URL("http://localhost:3000"),
+  metadataBase: resolveSiteUrl(),
   title: {
     default: "KOVA — Precision CNC Mechanical Keyboards & Desk Instruments",
     template: "%s | KOVA",

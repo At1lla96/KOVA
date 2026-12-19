@@ -4,6 +4,16 @@ Independent portfolio storefront for **KOVA**, a fictional CNC mechanical keyboa
 
 > **Demo storefront.** KOVA Instruments S.R.L., prices, reviews, promo codes (`WELCOME10`, `DESK15`), and checkout are simulated for demonstration. No real payment is processed and no personal data leaves your browser.
 
+## Screenshots
+
+| Interactive 3D Hero (`KOVA-65`) | Catalog & Filters (`/shop`) |
+| --- | --- |
+| ![KOVA 3D Hero](docs/screenshots/home-hero.png) | ![KOVA Shop Catalog](docs/screenshots/shop.png) |
+
+| Product Detail (`/product/kova-65`) | Romanian & EU Legal Terms (`/legal/terms`) |
+| --- | --- |
+| ![KOVA-65 Product Page](docs/screenshots/product-kova-65.png) | ![KOVA Terms & Conditions](docs/screenshots/legal-terms.png) |
+
 ## Key Features
 
 - **Dynamic 3D Hero Showcase:** Interactive **KOVA-65** GLB model with live finish switching (*Obsidian*, *Raw Silver*, *Signal Copper*), smooth ambient stage tinting, 360° mouse drag-orbit with inertia, dual-legend Cherry keycaps (`flipY = false`), real shine-through `emissiveMap` backlighting (`LED ON / OFF`), and instant static WebP fallback.
@@ -14,9 +24,9 @@ Independent portfolio storefront for **KOVA**, a fictional CNC mechanical keyboa
 - **Light & Dark Theme:** Persistent toggle (`localStorage`: `kova-theme-v1`) tuned across all pages, drawers, and legal routes.
 - **Privacy, Legal & Security Hardening:**
   - Self-hosted variable `.woff2` fonts (`public/fonts/` — zero Google Fonts requests).
-  - Zero tracking cookies by default; optional consent-gated analytics (`NEXT_PUBLIC_CLARITY_ID`, honors GPC/DNT, masks PII fields via `data-clarity-mask="true"`).
-  - Strict security headers in `next.config.ts` (`CSP`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `poweredByHeader: false`, `productionBrowserSourceMaps: false`).
-  - Romanian & EU compliance pages: `/legal/terms`, `/legal/privacy`, `/legal/cookies`, `/legal/accessibility` (EAA / WCAG 2.1 AA), plus ANPC SAL / SOL links and explicit one-time purchase notice.
+  - Zero tracking cookies by default; optional consent-gated analytics (`NEXT_PUBLIC_CLARITY_ID`, validated against a strict allowlist, honors GPC/DNT, masks PII fields via `data-clarity-mask="true"`).
+  - Hardened security headers in `next.config.ts` (production CSP without `'unsafe-eval'` + `upgrade-insecure-requests`, `Strict-Transport-Security`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `X-DNS-Prefetch-Control: off`, `poweredByHeader: false`, `productionBrowserSourceMaps: false`), RFC 9116 `public/.well-known/security.txt`, strict `localStorage` schema sanitization, and bounded input validation.
+  - Romanian & EU compliance pages: `/legal/terms` (full ANPC-aligned T&C, OUG 34/2014 14-day withdrawal, OUG 140/2021 2-year warranty, Legea 365/2002 company details & VAT, copyright, liability, governing law), `/legal/privacy` (GDPR + ANSPDCP supervisory authority + explicit pre-submission consent in checkout), `/legal/cookies`, `/legal/accessibility` (EAA / WCAG 2.1 AA), official **ANPC SAL** (`reclamatiisal.anpc.ro`) and **EU ADR** links (discontinued EU ODR/SOL removed per Regulation (EU) 2024/3228).
 
 ## Commands
 

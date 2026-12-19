@@ -429,7 +429,22 @@ export function CheckoutClient() {
                 onChange={(e) => setField("acceptTerms", e.target.checked)}
                 className="mt-0.5 h-4 w-4 accent-[#C84B1F]"
               />
-              <span>{t.checkout.termsLabel}</span>
+              <span>
+                {t.checkout.termsLabel}{" "}
+                <Link
+                  href="/legal/terms"
+                  className="underline underline-offset-2 hover:text-[#C84B1F]"
+                >
+                  {locale === "ro" ? "Termeni" : "Terms"}
+                </Link>
+                {" · "}
+                <Link
+                  href="/legal/privacy"
+                  className="underline underline-offset-2 hover:text-[#C84B1F]"
+                >
+                  {locale === "ro" ? "Confidențialitate" : "Privacy"}
+                </Link>
+              </span>
             </label>
             {errors.acceptTerms && (
               <p className="mt-2 text-xs text-[#B91C1C]">{errors.acceptTerms}</p>

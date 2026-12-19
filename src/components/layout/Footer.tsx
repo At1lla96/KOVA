@@ -116,9 +116,9 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://anpc.ro/ce-este-sal/"
+                  href="https://reclamatiisal.anpc.ro/"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="transition-colors hover:text-white"
                 >
                   ANPC · SAL
@@ -126,12 +126,12 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://anpc.ro/ce-este-sol/"
+                  href="https://consumer-redress.ec.europa.eu/dispute-resolution-bodies"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="transition-colors hover:text-white"
                 >
-                  ANPC · SOL
+                  {locale === "ro" ? "UE · Litigii ADR" : "EU · ADR Bodies"}
                 </a>
               </li>
             </ul>
