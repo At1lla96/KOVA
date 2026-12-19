@@ -9,6 +9,7 @@ import { PRODUCTS } from "@/data/products";
 import { useLocale } from "@/context/LocaleContext";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { formatRON } from "@/lib/pricing";
+import { assetPath } from "@/lib/assets";
 import { springs } from "@/lib/motion-tokens";
 
 export function SearchModal({
@@ -93,7 +94,7 @@ export function SearchModal({
                       >
                         <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-lg bg-[#ECEAE4]">
                           <Image
-                            src={product.images[0]}
+                            src={assetPath(product.images[0])}
                             alt={product.name}
                             fill
                             className="object-cover"

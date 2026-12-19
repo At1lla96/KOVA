@@ -14,6 +14,7 @@ import {
   resolveProductImageIndex,
 } from "@/lib/pricing";
 import { mechAudio } from "@/three/audio";
+import { assetPath } from "@/lib/assets";
 import type { Product, SelectedVariants } from "@/types/store";
 import { ProductCard } from "./ProductCard";
 
@@ -96,7 +97,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
         <div className="lg:col-span-7">
           <div className="studio-frame relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#ECEAE4]">
             <Image
-              src={product.images[activeImgIdx] ?? product.images[0]}
+              src={assetPath(product.images[activeImgIdx] ?? product.images[0])}
               alt={product.name}
               fill
               priority
@@ -120,7 +121,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   }`}
                 >
                   <Image
-                    src={img}
+                    src={assetPath(img)}
                     alt={`${product.name} angle ${idx + 1}`}
                     fill
                     className="object-cover"

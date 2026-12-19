@@ -13,6 +13,7 @@ import {
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { FinishId, SwitchId } from "@/types/store";
+import { assetPath } from "@/lib/assets";
 import { easeOutCubic } from "./cues";
 import {
   createKeycapEmissiveMask,
@@ -212,7 +213,7 @@ const LAYER_META: {
 
 export async function loadBlenderKeyboard(): Promise<BuiltKeyboard> {
   const loader = new GLTFLoader();
-  const gltf = await loader.loadAsync("/models/kova-65.glb");
+  const gltf = await loader.loadAsync(assetPath("/models/kova-65.glb"));
 
   const root = new Group();
   const modelRoot = gltf.scene;

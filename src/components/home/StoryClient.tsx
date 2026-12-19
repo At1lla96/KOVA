@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
+import { assetPath } from "@/lib/assets";
 
 const CONTENT = {
   ro: {
@@ -78,7 +79,7 @@ export function StoryClient() {
 
       <div className="studio-frame relative mt-12 aspect-[16/9] overflow-hidden rounded-2xl bg-[#ECEAE4]">
         <Image
-          src="/images/editorial/cnc-craft.webp"
+          src={assetPath("/images/editorial/cnc-craft.webp")}
           alt="CNC machined aluminum billet and brass rotary encoder"
           fill
           priority

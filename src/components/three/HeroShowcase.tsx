@@ -9,6 +9,7 @@ import { useCart } from "@/context/CartContext";
 import { useLocale } from "@/context/LocaleContext";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { calculateUnitPrice, formatRON } from "@/lib/pricing";
+import { assetPath } from "@/lib/assets";
 import { mechAudio } from "@/three/audio";
 import type { FinishId, SwitchId } from "@/types/store";
 
@@ -255,7 +256,7 @@ export function HeroShowcase() {
             >
               <div className="relative aspect-[4/3] w-full max-w-[440px] overflow-hidden rounded-2xl shadow-2xl">
                 <Image
-                  src={currentFinish.fallbackImg}
+                  src={assetPath(currentFinish.fallbackImg)}
                   alt={`KOVA-65 ${currentFinish.labelEn}`}
                   fill
                   priority
@@ -403,7 +404,7 @@ export function HeroShowcase() {
               >
                 <div className="relative h-10 w-12 overflow-hidden rounded-lg bg-[#ECEAE4]">
                   <Image
-                    src={nextFinish.fallbackImg}
+                    src={assetPath(nextFinish.fallbackImg)}
                     alt={nextFinish.labelEn}
                     fill
                     className="object-cover"

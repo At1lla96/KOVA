@@ -1,3 +1,5 @@
+import { assetPath } from "@/lib/assets";
+
 export type SwitchSoundProfile = "linear" | "tactile" | "silent";
 
 const SAMPLE_URLS: Record<SwitchSoundProfile, readonly string[]> = {
@@ -73,7 +75,7 @@ class MechanicalAudioEngine {
         const decoded: AudioBuffer[] = [];
         for (const url of urls) {
           try {
-            const res = await fetch(url);
+            const res = await fetch(assetPath(url));
             if (!res.ok) continue;
             const arr = await res.arrayBuffer();
             const buf = await ctx.decodeAudioData(arr);

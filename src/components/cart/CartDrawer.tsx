@@ -9,6 +9,7 @@ import { useCart } from "@/context/CartContext";
 import { useLocale } from "@/context/LocaleContext";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { formatRON } from "@/lib/pricing";
+import { assetPath } from "@/lib/assets";
 import { springs } from "@/lib/motion-tokens";
 
 export function CartDrawer() {
@@ -151,7 +152,7 @@ export function CartDrawer() {
                           className="studio-frame relative h-20 w-24 shrink-0 overflow-hidden rounded-lg bg-[#ECEAE4]"
                         >
                           <Image
-                            src={item.image}
+                            src={assetPath(item.image)}
                             alt={item.name}
                             fill
                             className="object-cover"

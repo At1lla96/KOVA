@@ -8,6 +8,7 @@ import { getBestsellerProducts } from "@/data/products";
 import { DEMO_REVIEWS } from "@/data/reviews";
 import { useLocale } from "@/context/LocaleContext";
 import { validateEmail } from "@/lib/validation";
+import { assetPath } from "@/lib/assets";
 import { mechAudio, type SwitchSoundProfile } from "@/three/audio";
 import { ProductCard } from "@/components/products/ProductCard";
 
@@ -115,7 +116,7 @@ export function HomeSections() {
               <div className="studio-frame relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#ECEAE4]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={col.image}
+                  src={assetPath(col.image)}
                   alt={col.name[locale]}
                   width={1152}
                   height={864}
@@ -174,7 +175,7 @@ export function HomeSections() {
           <div className="studio-frame relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#ECEAE4] lg:col-span-7">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/editorial/cnc-craft.webp"
+              src={assetPath("/images/editorial/cnc-craft.webp")}
               alt="KOVA CNC aluminum block and machined brass rotary dial"
               width={1344}
               height={756}

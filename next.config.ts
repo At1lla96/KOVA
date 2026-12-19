@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+const basePath = isGitHubPages ? "/KOVA" : "";
 
 const CSP = [
   "default-src 'self'",
@@ -44,19 +46,31 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  ...(isGitHubPages
+    ? {
+        output: "export" as const,
+        basePath,
+        assetPrefix: `${basePath}/`,
+        trailingSlash: true,
+      }
+    : {}),
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
   images: {
     unoptimized: true,
   },
-  async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: SECURITY_HEADERS,
-      },
-    ];
-  },
+  ...(!isGitHubPages
+    ? {
+        async headers() {
+          return [
+            {
+              source: "/(.*)",
+              headers: SECURITY_HEADERS,
+            },
+          ];
+        },
+      }
+    : {}),
   turbopack: {
     rules: {
       "*.css": {

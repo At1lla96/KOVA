@@ -1,5 +1,7 @@
 # KOVA — D2C Mechanical Keyboards & Desk Instruments
 
+**Live Demo (GitHub Pages):** https://at1lla96.github.io/KOVA/
+
 Independent portfolio storefront for **KOVA**, a fictional CNC mechanical keyboard and minimalist desk-hardware studio. Built with Next.js App Router, TypeScript, Tailwind CSS v4, a custom 9-layer **Blender 4.5** GLB model rendered in plain `three.js`, synthesized **Web Audio** acoustics, and 12 art-directed studio WebP images.
 
 > **Demo storefront.** KOVA Instruments S.R.L., prices, reviews, promo codes (`WELCOME10`, `DESK15`), and checkout are simulated for demonstration. No real payment is processed and no personal data leaves your browser.

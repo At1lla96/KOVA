@@ -8,6 +8,7 @@ import { ROMANIA_COUNTIES } from "@/data/romania";
 import { useCart } from "@/context/CartContext";
 import { useLocale } from "@/context/LocaleContext";
 import { formatRON, SHIPPING_OPTIONS } from "@/lib/pricing";
+import { assetPath } from "@/lib/assets";
 import {
   validateCheckoutForm,
   type CheckoutErrors,
@@ -476,7 +477,7 @@ export function CheckoutClient() {
                 <li key={item.key} className="flex items-center gap-3">
                   <div className="studio-frame relative h-14 w-16 shrink-0 overflow-hidden rounded-lg bg-[#ECEAE4]">
                     <Image
-                      src={item.image}
+                      src={assetPath(item.image)}
                       alt={item.name}
                       fill
                       className="object-cover"

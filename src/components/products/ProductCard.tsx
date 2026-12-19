@@ -5,6 +5,7 @@ import { Plus } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useLocale } from "@/context/LocaleContext";
 import { formatRON } from "@/lib/pricing";
+import { assetPath } from "@/lib/assets";
 import { mechAudio } from "@/three/audio";
 import type { Product } from "@/types/store";
 
@@ -35,7 +36,7 @@ export function ProductCard({ product }: { product: Product }) {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={product.images[0]}
+          src={assetPath(product.images[0])}
           alt={product.name}
           width={1152}
           height={864}
